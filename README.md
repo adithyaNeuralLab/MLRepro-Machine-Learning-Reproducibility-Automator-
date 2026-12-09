@@ -90,7 +90,7 @@ Validated via `examples/validate_open_source.py` and `tests/test_open_source_val
 - **Suggested Topics:** `machine-learning`, `reproducibility`, `mlops`, `experiment-tracking`, `data-drift`, `data-leakage`, `pytorch`, `scikit-learn`, `python`
 - **Publish Local Branches & Tags to GitHub:**
   ```bash
-  git remote add origin https://github.com/<your-username>/MLRepro.git
+  git remote add origin https://github.com/adithyaNeuralLab/MLRepro-Machine-Learning-Reproducibility-Automator-.git
   git push -u origin main
   git push origin --all
   git push origin --tags
