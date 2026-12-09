@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
@@ -29,6 +30,11 @@ from mlrepro import (
 
 
 class TestOpenSourceValidation(unittest.TestCase):
+    @unittest.skipUnless(
+        importlib.util.find_spec("sklearn") is not None
+        and importlib.util.find_spec("numpy") is not None,
+        "scikit-learn and numpy are required for open-source benchmark validation",
+    )
     def test_breast_cancer_accuracy_leakage_hpo_and_rerun(self) -> None:
         from sklearn.ensemble import RandomForestClassifier
         from sklearn.metrics import accuracy_score
@@ -97,24 +103,30 @@ class TestOpenSourceValidation(unittest.TestCase):
                 hpo_summary = log_sklearn_search(gs, t_gs)
                 self.assertEqual(hpo_summary["num_candidates"], 2)
 
-            # Optuna HPO logging
-            import optuna
+            # Optuna HPO logging (when optuna is installed)
+            if importlib.util.find_spec("optuna") is not None:
+                import optuna
 
-            optuna.logging.set_verbosity(optuna.logging.WARNING)
-            study = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=42))
-            with ExperimentTracker("bc_optuna", output_dir=tmp, seed=42, monitor_hardware=False) as t_opt:
-                cb = MLReproOptunaCallback(t_opt, metric_name="cv_acc")
+                optuna.logging.set_verbosity(optuna.logging.WARNING)
+                study = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=42))
+                with ExperimentTracker("bc_optuna", output_dir=tmp, seed=42, monitor_hardware=False) as t_opt:
+                    cb = MLReproOptunaCallback(t_opt, metric_name="cv_acc")
 
-                def objective(trial):
-                    depth = trial.suggest_int("max_depth", 2, 6)
-                    clf = RandomForestClassifier(n_estimators=30, max_depth=depth, random_state=42)
-                    clf.fit(X_train, y_train)
-                    return float(accuracy_score(y_test, clf.predict(X_test)))
+                    def objective(trial):
+                        depth = trial.suggest_int("max_depth", 2, 6)
+                        clf = RandomForestClassifier(n_estimators=30, max_depth=depth, random_state=42)
+                        clf.fit(X_train, y_train)
+                        return float(accuracy_score(y_test, clf.predict(X_test)))
 
-                study.optimize(objective, n_trials=4, callbacks=[cb])
-                opt_res = log_optuna_study(study, t_opt)
-                self.assertEqual(opt_res["num_trials"], 4)
+                    study.optimize(objective, n_trials=4, callbacks=[cb])
+                    opt_res = log_optuna_study(study, t_opt)
+                    self.assertEqual(opt_res["num_trials"], 4)
 
+    @unittest.skipUnless(
+        importlib.util.find_spec("torch") is not None
+        and importlib.util.find_spec("sklearn") is not None,
+        "torch and scikit-learn are required for PyTorch Wine validation",
+    )
     def test_wine_pytorch_deterministic_reproducibility(self) -> None:
         import torch
         import torch.nn as nn
