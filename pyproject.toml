@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlrepro"
+version = "0.2.0"
+description = "MLRepro - Machine Learning Reproducibility Automator for tracking datasets, seeds, hyperparameters, environment, GPUs, checkpoints, metrics, and hardware utilization."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "MLRepro Contributors"}
+]
+keywords = ["machine-learning", "reproducibility", "experiment-tracking", "mlops", "reporting"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+system = ["psutil>=5.9"]
+gpu = ["nvidia-ml-py3>=7.352.0"]
+yaml = ["PyYAML>=6.0"]
+full = ["psutil>=5.9", "nvidia-ml-py3>=7.352.0", "PyYAML>=6.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+mlrepro = "mlrepro.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["mlrepro*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
