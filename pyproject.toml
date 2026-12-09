@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
 authors = [
-    {name = "MLRepro Contributors"}
+    {name = "AdithyaM", email = "adithyam438@gmail.com"}
 ]
 keywords = ["machine-learning", "reproducibility", "experiment-tracking", "mlops", "reporting"]
 classifiers = [
@@ -26,6 +26,11 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/adithyaNeuralLab/MLRepro-Machine-Learning-Reproducibility-Automator-"
+Repository = "https://github.com/adithyaNeuralLab/MLRepro-Machine-Learning-Reproducibility-Automator-"
+Issues = "https://github.com/adithyaNeuralLab/MLRepro-Machine-Learning-Reproducibility-Automator-/issues"
 
 [project.optional-dependencies]
 system = ["psutil>=5.9"]
